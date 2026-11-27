@@ -1,3 +1,4 @@
+
 name: RDP
 
 on:
@@ -5,7 +6,7 @@ on:
 
 jobs:
   secure-rdp:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 3600
 
     steps:
@@ -63,7 +64,6 @@ jobs:
 
       - name: Install RDP Login Popup
         run: |
-          # Create a real Windows dialog using VBScript
           $popupPath = "C:\ProgramData\RdpPopup.vbs"
 
           $popupScript = @'
@@ -80,7 +80,6 @@ jobs:
 
           Set-Content -Path $popupPath -Value $popupScript -Encoding ASCII
 
-          # Schedule popup for every RDP login
           $account = "$env:COMPUTERNAME\RDP"
 
           $action = New-ScheduledTaskAction `
